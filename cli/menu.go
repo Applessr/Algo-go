@@ -1,12 +1,8 @@
 package cli
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 )
-
-var reader = bufio.NewReader(os.Stdin)
 
 func Menu() {
 
