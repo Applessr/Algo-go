@@ -15,5 +15,21 @@ func Find() {
 
 	results := service.FindStudents(keyword)
 
-	fmt.Println(results)
+	if len(results) == 0 {
+		fmt.Println("No students found")
+		return
+	}
+
+	for _, s := range results {
+		fmt.Printf(
+			"Fullname: %s %s | Birthplace: %s | Gender: %s | Phone: %s | Emergency: %s (%s)\n",
+			s.Name,
+			s.Lastname,
+			s.BirthPlace,
+			s.Gender,
+			s.Phone,
+			s.EmergencyContact,
+			s.EmergencyPhone,
+		)
+	}
 }

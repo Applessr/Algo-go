@@ -6,6 +6,7 @@ import (
 
 	"github.com/Applessr/student-cli/model"
 	"github.com/Applessr/student-cli/service"
+	"github.com/Applessr/student-cli/utils"
 	"github.com/Applessr/student-cli/validation"
 )
 
@@ -22,6 +23,8 @@ func Add() {
 		return
 	}
 
+	name = utils.Capitalize(name)
+
 	fmt.Print("Lastname: ")
 	fmt.Scanln(&lastname)
 
@@ -29,6 +32,8 @@ func Add() {
 		fmt.Println("Lastname required")
 		return
 	}
+
+	lastname = utils.Capitalize(lastname)
 
 	if service.StudentExists(name, lastname) {
 		fmt.Println("Student already exists")

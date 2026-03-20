@@ -48,10 +48,12 @@ func FindStudents(keyword string) []model.Student {
 	students := storage.LoadStudents()
 	var results []model.Student
 
+	kw := strings.ToLower(keyword)
+
 	for _, s := range students {
-		if strings.Contains(strings.ToLower(s.Name), strings.ToLower(keyword)) ||
-			strings.Contains(strings.ToLower(s.Lastname), strings.ToLower(keyword)) ||
-			strings.Contains(strings.ToLower(s.Gender), strings.ToLower(keyword)) {
+		if strings.Contains(strings.ToLower(s.Name), kw) ||
+			strings.Contains(strings.ToLower(s.Lastname), kw) ||
+			strings.Contains(strings.ToLower(s.Gender), kw) {
 			results = append(results, s)
 		}
 	}
